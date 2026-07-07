@@ -69,15 +69,17 @@ app.get('/menu', function(req,res){
 })
 
 app.get('/menu/:category', function(req, res){
+    const categoryEntered = req.params.category
+    const filtered = RESTAURANT.menu.filter(function(item){
+      return item.category === categoryEntered
+    })
+    
     res.render('category.ejs', {
-    RESTAURANT: RESTAURANT
+    RESTAURANT: RESTAURANT,
+    menuItems: filtered,
+    categoryEntered: categoryEntered,
     })
 })
-
-
-
-
-
 
 
 

@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Category</title>
+    <title><%=categoryEntered%></title>
 </head>
 <%- include('./partials/nav.ejs') %>
 <body>
-    <%=RESTAURANT.name %>
+<h1><%=categoryEntered%></h1>
+<% menuItems.forEach(function(item){%>
+    <p>Name: <%=item.name%></p>
+    <p>Price: <%=item.price%></p>
+    <p>Rating: <%=item.rating%></p>
+    <p>Details: <%=item.details%></p>
+    <hr/>
+
+<%}) %>
 </body>
 </html>
